@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor Académico | 6IM21 - Sistemas Digitales</title>
+    <style>
+        :root { --ipn-guinda: #800020; --blanco: #ffffff; --gris: #f4f4f4; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; display: flex; height: 100vh; background-color: #eee; }
+        
+        /* Encabezado Institucional */
+        header { position: fixed; top: 0; width: 100%; height: 60px; background: var(--ipn-guinda); color: white; display: flex; align-items: center; padding-left: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); z-index: 100; }
+        
+        #sidebar { width: 320px; background: var(--blanco); border-right: 1px solid #ddd; padding: 80px 20px 20px 20px; overflow-y: auto; }
+        #viewer { flex-grow: 1; padding: 80px 20px 20px 20px; display: flex; flex-direction: column; }
+        
+        h2 { color: var(--ipn-guinda); border-bottom: 2px solid var(--ipn-guinda); padding-bottom: 10px; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 12px; background: var(--gris); margin-bottom: 8px; cursor: pointer; border-radius: 6px; transition: 0.3s; font-size: 0.9rem; font-weight: 500; border-left: 5px solid var(--ipn-guinda); }
+        li:hover { background: #e0e0e0; transform: translateX(5px); }
+        
+        iframe { width: 100%; height: 100%; border: none; background: white; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .info-footer { margin-top: 10px; font-size: 0.8rem; color: #666; }
+    </style>
+</head>
+<body>
+
+<header>
+    <strong>CECyT 1 "Gonzalo Vázquez Vela" | Sistemas Digitales - 6IM21</strong>
+</header>
+
+<div id="sidebar">
+    <h2>Mis Archivos</h2>
+    <ul id="fileList">
+        <li onclick="loadPDF('HERRAMIENTAS Y MATERIALES.pdf')">Herramientas y Materiales</li>
+        <li onclick="loadPDF('Inventario de equipo.pdf')">Inventario de Equipo</li>
+        <li onclick="loadPDF('PINES FRONTALES.pdf')">Pines Frontales</li>
+        <li onclick="loadPDF('SISTEMA BIOS (1).pdf')">Sistema BIOS</li>
+        <li onclick="loadPDF('TIPOS DE MANTENIMIENTO.pdf')">Tipos de Mantenimiento</li>
+        <li onclick="loadPDF('Videos_YouTube.pdf')">Videos y Recursos</li>
+        <li onclick="loadPDF('MAQUINAS VIRTUALES.pdf')">Máquinas Virtuales</li>
+        <li onclick="loadPDF('MANTENIMIENTO SOFTWARE.pdf')">Mantenimiento de Software</li>
+        <li onclick="loadPDF('LIMPIEZA DE EQUIPO ELECTRONICO.pdf')">Limpieza de Equipo</li>
+        <li onclick="loadPDF('HERRAMIENTAS DIAGNOSTICO POST.pdf')">Herramientas POST</li>
+        <li onclick="loadPDF('Evidencia de proyecto (14 mar 2026 a la(s) 8_46â_¯a.m.)(1).pdf')">Evidencia de Proyecto</li>
+        <li onclick="loadPDF('MANUAL DE INSTALACION DEL SISTEMA OPERATIVO MacOS (1).pdf')">Manual Instalación MacOS</li>
+        <li onclick="loadPDF('MANUAL DE INSTALACIÃ_N DEL SISTEMA OPERATIVO WINDOWS (1).pdf')">Manual Instalación Windows</li>
+        <li onclick="loadPDF('CREACION DE PARTICIONES EN WINDOWS (1).pdf')">Creación de Particiones</li>
+        <li onclick="loadPDF('Captura.pdf')">Captura Técnica</li>
+        <li onclick="loadPDF('Captura de pantalla (2) (1).pdf')">Captura 2</li>
+        <li onclick="loadPDF('Captura de pantalla (3).pdf')">Captura 3</li>
+        <li onclick="loadPDF('Captura de pantalla (5).pdf')">Captura 5</li>
+    </ul>
+    <div class="info-footer">
+        <p>© 2026 Espinal Uriostegui Alexis<br>Sistemas Digitales - IPN</p>
+    </div>
+</div>
+
+<div id="viewer">
+    <iframe id="pdfFrame" src="about:blank" title="Visor"></iframe>
+</div>
+
+<script>
+    function loadPDF(fileName) {
+        document.getElementById('pdfFrame').src = fileName;
+    }
+</script>
+
+</body>
+</html>
